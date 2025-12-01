@@ -1,0 +1,59 @@
+/* Simple site-wide styles for the vet website */
+:root{
+  --brand:#16a34a;
+  --brand-600:#059669;
+  --ink:#0f172a;
+  --muted:#64748b;
+  --bg:#f8fafc;
+  --panel:#ffffff;
+  --border:#e2e8f0;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+
+/* Navbar */
+.site-nav{position:sticky;top:0;z-index:40;background:var(--panel);border-bottom:1px solid var(--border)}
+.site-nav .bar{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);text-decoration:none}
+.brand .logo{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#e6f7ee;color:#065f46;font-size:20px}
+.nav-links{display:flex;gap:14px;align-items:center}
+.nav-link{color:var(--ink);text-decoration:none;padding:8px 10px;border-radius:8px}
+.nav-link:hover{background:#f1f5f9}
+.nav-link.active{color:#065f46;background:#dcfce7}
+.cta{background:var(--brand);color:#fff;text-decoration:none;padding:10px 14px;border-radius:10px;font-weight:700}
+.cta:hover{background:var(--brand-600)}
+
+/* Hero */
+.hero{background:#F2F2F2;border-bottom:1px solid var(--border)}
+.hero .inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.1fr .9fr;gap:24px;padding:40px 16px}
+.hero h1{font-size:42px;line-height:1.1;margin:0 0 10px 0}
+.hero p{color:var(--muted);margin:0 0 18px}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-visual{margin:0}
+.hero-visual img{width:100%;display:block;border-radius:18px;box-shadow:0 10px 24px rgba(2,6,23,.12);object-fit:cover;aspect-ratio: 4 / 3}
+.button{display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 16px;border-radius:12px;border:1px solid var(--border);background:#fff;color:var(--ink);font-weight:600;text-decoration:none}
+.button.primary{background:var(--brand);border-color:transparent;color:#fff}
+.button.primary:hover{background:var(--brand-600)}
+
+/* Sections */
+.section{max-width:1100px;margin:26px auto;padding:0 16px}
+.section h2{margin:8px 0 12px;font-size:28px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px}
+.card p{color:var(--muted)}
+
+/* Image gallery */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gallery img{width:100%;display:block;border-radius:14px;box-shadow:0 8px 18px rgba(2,6,23,.08);object-fit:cover;aspect-ratio: 4 / 3}
+
+/* Footer */
+.site-footer{margin-top:40px;border-top:1px solid var(--border);background:#fff}
+.site-footer .inner{max-width:1100px;margin:0 auto;padding:16px;color:var(--muted);font-size:14px}
+
+/* Responsive */
+@media (max-width: 900px){
+  .hero .inner{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr}
+}

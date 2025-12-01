@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Registro de Mascotas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css" />
+  <link rel="stylesheet" href="css/pet.css" />
+</head>
+<body>
+  <header class="site-nav">
+    <div class="bar">
+      <a class="brand" href="../index.html"><span class="logo">🐾</span>PuntoVet</a>
+      <nav class="nav-links"><!-- enlaces removidos según solicitud --></nav>
+    </div>
+  </header>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="paw">🐾</div>
+        <div>
+          <div class="brand-title">Pet Registration</div>
+          <div class="brand-sub">Veterinaria</div>
+        </div>
+      </div>
+      <nav class="menu">
+        <button class="menu-item active" data-view="pet-list">Mascotas Registradas</button>
+        <button class="menu-item" data-view="register">Registrar Mascota</button>
+        <!-- removed unused menu items per request -->
+      </nav>
+    </aside>
+
+    <main class="content">
+      <header class="content-header">
+        <h1 id="view-title">Mascotas Registradas</h1>
+        <div class="header-actions">
+          <button id="btn-new" class="btn btn-primary">+ Nueva Mascota</button>
+        </div>
+      </header>
+
+      <!-- Pet List View -->
+      <section id="view-pet-list" class="card view visible" aria-labelledby="view-title">
+        <div class="filters-grid">
+          <div class="field">
+            <label for="filterType">Tipo</label>
+            <select id="filterType">
+              <option value="">Todos</option>
+              <option>Perro</option>
+              <option>Gato</option>
+              <option>Ave</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="field" id="filterTypeOtherField" hidden>
+            <label for="filterTypeOther">Tipo (especificar)</label>
+            <input id="filterTypeOther" type="text" placeholder="Ej: Conejo" />
+          </div>
+          <div class="field">
+            <label for="filterGender">Género</label>
+            <select id="filterGender">
+              <option value="">Todos</option>
+              <option>Macho</option>
+              <option>Hembra</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="searchName">Nombre / ID</label>
+            <input id="searchName" type="text" placeholder="Buscar..." />
+          </div>
+          <div class="field">
+            <label for="filterDate">Fecha Ingreso</label>
+            <input id="filterDate" type="text" placeholder="yyyy/mm/dd" />
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table" id="petsTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Raza</th>
+                <th>Tipo</th>
+                <th>Género</th>
+                <th>Fecha Ingreso</th>
+                <th class="actions-col">Acciones</th>
+              </tr>
+            </thead>
+            <tbody><!-- rows injected by JS --></tbody>
+          </table>
+        </div>
+
+        <div class="footer-actions">
+          <button class="btn" id="btn-export">Exportar PDF</button>
+          <button class="btn" id="btn-export-vaccines">Exportar PDF Vacunas</button>
+        </div>
+      </section>
+      
+
+      <!-- Register/Edit Form View -->
+      <section id="view-register" class="card view" aria-labelledby="view-title">
+        <form id="petForm" novalidate>
+          <h2>Información Personal</h2>
+          <div class="grid">
+            <!-- ID interno: no se muestra en registro; solo lectura en edición -->
+            <div class="field" id="idField" aria-hidden="true">
+              <label for="id">ID</label>
+              <input id="id" name="id" type="text" disabled />
+              <div class="error" data-error-for="id"></div>
+            </div>
+            <div class="field">
+              <label for="name">Nombre<span class="req">*</span></label>
+              <input id="name" name="name" type="text" required />
+              <div class="error" data-error-for="name"></div>
+            </div>
+            <div class="field">
+              <label for="breed">Raza<span class="req">*</span></label>
+              <input id="breed" name="breed" type="text" required />
+              <div class="error" data-error-for="breed"></div>
+            </div>
+            <div class="field">
+              <label for="age">Edad (años)<span class="req">*</span></label>
+              <input id="age" name="age" type="number" min="0" step="1" required />
+              <div class="error" data-error-for="age"></div>
+            </div>
+            <div class="field">
+              <label for="type">Tipo<span class="req">*</span></label>
+              <select id="type" name="type" required>
+                <option value="">Seleccione</option>
+                <option>Perro</option>
+                <option>Gato</option>
+                <option>Ave</option>
+                <option>Otro</option>
+              </select>
+              <div class="error" data-error-for="type"></div>
+            </div>
+              <div class="field" id="typeOtherField" hidden>
+              <label for="typeOther">Tipo (especificar)<span class="req">*</span></label>
+                <input id="typeOther" name="typeOther" type="text" placeholder="Ej: Conejo" disabled />
+              <div class="error" data-error-for="typeOther"></div>
+            </div>
+            <div class="field">
+              <label for="gender">Género<span class="req">*</span></label>
+              <select id="gender" name="gender" required>
+                <option value="">Seleccione</option>
+                <option>Macho</option>
+                <option>Hembra</option>
+              </select>
+              <div class="error" data-error-for="gender"></div>
+            </div>
+            <div class="field">
+              <label for="origin">Lugar de Origen<span class="req">*</span></label>
+              <input id="origin" name="origin" type="text" required />
+              <div class="error" data-error-for="origin"></div>
+            </div>
+            <div class="field">
+              <label for="admissionDate">Fecha de Ingreso<span class="req">*</span></label>
+              <input id="admissionDate" name="admissionDate" type="date" required />
+              <div class="error" data-error-for="admissionDate"></div>
+            </div>
+            <div class="field">
+              <label for="price">Precio</label>
+              <input id="price" name="price" type="number" min="0" step="0.01" placeholder="0.00" />
+              <div class="hint">Opcional, para adopción/venta</div>
+            </div>
+          </div>
+
+          <h2>Información de Salud</h2>
+          <div class="grid">
+            <div class="field">
+              <label for="weight">Peso (kg)<span class="req">*</span></label>
+              <input id="weight" name="weight" type="number" min="0" step="0.01" required />
+              <div class="error" data-error-for="weight"></div>
+            </div>
+            <div class="field">
+              <label for="medicalNotes">Observaciones médicas</label>
+              <input id="medicalNotes" name="medicalNotes" type="text" />
+            </div>
+            <div class="field">
+              <label for="careHistory">Historia de atenciones</label>
+              <input id="careHistory" name="careHistory" type="text" placeholder="Opcional" />
+            </div>
+          </div>
+
+          <div class="vac-card">
+            <div class="vac-header">
+              <h2>Carnet de Vacunación</h2>
+              <button type="button" id="btn-add-vaccine" class="btn btn-secondary">+ Agregar Vacuna</button>
+            </div>
+            <div class="table-wrap">
+              <table class="table" id="vaccinesTable">
+                <thead>
+                  <tr>
+                    <th>Vacuna</th>
+                    <th>Fecha Aplicación</th>
+                    <th>Próxima Fecha</th>
+                    <th>Veterinario</th>
+                    <th>Obs.</th>
+                    <th class="actions-col">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody><!-- rows injected by JS --></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="footer-actions">
+            <button class="btn btn-primary" id="btn-save" type="submit">Guardar Mascota</button>
+            <button class="btn" id="btn-cancel" type="button">Cancelar</button>
+            <button class="btn btn-danger" id="btn-delete" type="button" hidden>Eliminar Mascota</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modals -->
+  <div class="modal" id="modal-vaccine" aria-hidden="true" role="dialog">
+    <div class="modal-card">
+      <header class="modal-header">
+        <h3 id="modalVaccineTitle">Vacuna</h3>
+      </header>
+      <form id="vaccineForm" class="modal-body" novalidate>
+        <div class="grid small">
+          <div class="field">
+            <label for="vName">Nombre<span class="req">*</span></label>
+            <input id="vName" name="vName" type="text" required />
+            <div class="error" data-error-for="vName"></div>
+          </div>
+          <div class="field">
+            <label for="vDate">Fecha Aplicación<span class="req">*</span></label>
+            <input id="vDate" name="vDate" type="date" required />
+            <div class="error" data-error-for="vDate"></div>
+          </div>
+          <div class="field">
+            <label for="vNextDate">Próxima Fecha</label>
+            <input id="vNextDate" name="vNextDate" type="date" />
+          </div>
+          <div class="field">
+            <label for="vVet">Veterinario</label>
+            <input id="vVet" name="vVet" type="text" />
+          </div>
+          <div class="field span-2">
+            <label for="vNotes">Observaciones</label>
+            <input id="vNotes" name="vNotes" type="text" />
+          </div>
+        </div>
+        <footer class="modal-footer">
+          <button type="submit" class="btn btn-primary">Guardar</button>
+          <button type="button" class="btn" data-close>Cancelar</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-confirm" aria-hidden="true" role="dialog">
+    <div class="modal-card">
+      <header class="modal-header">
+        <h3>Confirmar eliminación</h3>
+      </header>
+      <div class="modal-body">
+        <p>¿Desea eliminar este registro? Esta acción no se puede deshacer.</p>
+      </div>
+      <footer class="modal-footer">
+        <button class="btn" data-close>Cancelar</button>
+        <button class="btn btn-danger" id="confirmDelete">Eliminar</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" aria-live="assertive"></div>
+
+  <script src="java/pet.js"></script>
+</body>
+</html>

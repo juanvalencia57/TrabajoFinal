@@ -1,0 +1,8 @@
+com\mycompany\web\db\DB.class
+com\mycompany\web\servlets\DbCheckServlet.class
+com\mycompany\web\dao\PetDAO.class
+com\mycompany\web\dao\VaccineDAO.class
+com\mycompany\web\dto\PetDTO.class
+com\mycompany\web\dto\VaccineDTO.class
+com\mycompany\web\servlets\PetServlet.class
+com\mycompany\web\servlets\VaccinationServlet.class

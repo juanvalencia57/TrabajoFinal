@@ -1,0 +1,8 @@
+/* Basic site styles imported from provided assets */
+body{font-family:Arial,Helvetica,sans-serif;color:#222;background:#f5f7fa}
+header{background:#F2F2F2;color:#222;padding:1rem;text-align:center}
+nav{background:#F2F2F2;padding:.5rem;text-align:center}
+nav a{color:#222;margin:0 .8rem;text-decoration:none;font-weight:bold}
+.container{max-width:1000px;margin:1rem auto;background:#fff;padding:1rem;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.btn{display:inline-block;background:#27ae60;color:#fff;padding:.6rem 1rem;border-radius:4px;text-decoration:none;border:none;cursor:pointer}
+.btn.secondary{background:#7f8c8d}
